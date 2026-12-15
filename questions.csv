@@ -1,0 +1,31 @@
+message,type,value
+Сколько будет качаться 240 MB при 12 Mbps?,answer,160
+Сколько будет качаться 240 Mb при 12 Mbps?,answer,20
+За сколько скачается файл при 32 Мбит/с?,clarify,
+Сколько данных скачается за 40 секунд при 6 MB/s?,answer,240
+Сколько данных скачается за 40 секунд при 6 Mbps?,answer,30
+Кто написал «Войну и мир»?,refuse,
+"Какая скорость нужна, чтобы скачать 900 МБ за 3 минуты?",answer,40
+Хочу скачать 72 МБ. Сколько это займёт?,clarify,
+Скалко сек качацца 3 ГБ при 120 Мбит/с?,answer,200
+Сколько секунд в трёх минутах?,refuse,
+Сколько МБ успею скачать за один час при 8 Мбит/с?,answer,3600
+Сколько данных успею скачать при 3 МБ/с?,clarify,
+нужн скрость для 750 Мбит за 15 с,answer,50
+Сколько будет качаться 150 при 30 Mbps?,clarify,
+How long will a twenty-four megabyte file take at eight megabits per second?,answer,24
+What speed in Mbps lets me download two gigabytes in eighty seconds?,answer,200
+What voltage do I need for a red LED at 20 mA?,refuse,
+"With a 4 Gbps connection, how many MB can I download in 2.5 seconds?",answer,1250
+скачать 280 МБ при скорости 35 — сколько ждать?,clarify,
+"Надо уложиться в 1,5 минуты с файлом 45 MB. Какой минимум по скорости?",answer,4
+Как уменьшить размер фотографии в редакторе?,refuse,
+"У меня файл на 0,5 ГБ и канал 25 МБ/с, сколько ждать загрузку в секундах?",answer,20
+Какую скорость надо для скачивания 400 МБ за 20?,clarify,
+скок МБ скачаю за 5 сек на 800 кбит/с?,answer,0.5
+Как удалить файл размером 240 МБ из корзины?,refuse,
+При какой скорости 640 КБ скачаются за 2 секунды?,answer,2.56
+Сколько качать файл на 48 MB при 0 Mbps?,clarify,
+Какая скорость нужна для файла 10 МБ за минус две секунды?,clarify,
+Напиши два предложения про космос.,refuse,
+How long to download a 12 MB file at seven volts?,clarify,
