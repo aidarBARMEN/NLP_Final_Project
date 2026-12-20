@@ -11,7 +11,7 @@ ollama pull qwen3.5:9b-q4_K_M
 python check.py
 ```
 
-Один вопрос:
+Чат в терминале: `python bot.py`. Один вопрос из кода:
 
 ```
 python -c "from bot import reply; print(reply('How many minutes will a 9 GB file take at 100 Mbps?'))"

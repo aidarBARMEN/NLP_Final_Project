@@ -7,7 +7,7 @@ import urllib.request
 
 BITS_PER_BYTE = 8
 
-# Множители приставок: сколько мегабит в одном бите, килобите и так далее.
+# Prefix factors: how many megabits are in one bit, kilobit and so on.
 PREFIXES = {
     "": 0.000001, "K": 0.001, "M": 1, "G": 1000, "T": 1000000,
 }
@@ -21,16 +21,16 @@ PREFIX_WORDS = {
 
 
 def build_data_units():
-    """Создать словарь: написание единицы данных -> число мегабит."""
+    """Build a dictionary: spelling of a data unit -> number of megabits."""
     units = {}
     for prefix, bits in PREFIXES.items():
         word, ru, ru_word = PREFIX_WORDS[prefix]
         small = prefix.lower()
         number_of_bytes = bits * BITS_PER_BYTE
-        # Здесь регистр важен: MB — мегабайт, Mb — мегабит.
+        # Case matters here: MB is megabytes, Mb is megabits.
         units[prefix + "B"] = units[small + "B"] = number_of_bytes
         units[prefix + "b"] = bits
-        # Остальные написания хранятся строчными буквами.
+        # All other spellings are stored in lowercase.
         units[ru + "б"] = number_of_bytes
         for name in (small, word):
             for ending in ("", "s"):
@@ -45,7 +45,7 @@ def build_data_units():
 
 DATA_UNITS = build_data_units()
 
-# Коэффициенты для перевода времени в секунды.
+# Factors for converting time to seconds.
 TIME_UNITS = {
     "ms": 0.001, "мс": 0.001,
     "s": 1, "sec": 1, "secs": 1, "second": 1, "seconds": 1,
@@ -60,38 +60,38 @@ TIME_UNITS = {
     "день": 86400, "дня": 86400, "дней": 86400, "сутки": 86400, "суток": 86400,
 }
 
-# Разные написания «в секунду» приводятся к "/s".
+# Different ways to write "per second".
 PER_SECOND = ("/seconds", "/second", "/sec", "/s", " per second", "ps",
               "/секунду", "/сек", "/с", " в секунду")
 
 
 def size_factor(unit):
-    """Сколько мегабит в единице размера. None, если единица неизвестна."""
+    """Megabits in one size unit. None if the unit is unknown."""
     unit = unit.strip()
     if unit in ("b", "kb", "mb", "gb", "tb"):
-        # Размер файла строчными буквами («240 mb») обычно означает байты.
+        # A file size in lowercase ("240 mb") usually means bytes.
         unit = unit.upper()
     return DATA_UNITS.get(unit, DATA_UNITS.get(unit.lower()))
 
 
 def speed_factor(unit):
-    """Сколько Мбит/с в единице скорости. None, если единица неизвестна."""
+    """Mbit/s in one speed unit. None if the unit is unknown."""
     unit = unit.strip()
     for ending in PER_SECOND:
         if unit.lower().endswith(ending):
             name = unit[:-len(ending)].strip()
             if name in ("b", "kb", "mb", "gb", "tb"):
-                # Скорость строчными буквами («mbps») обычно означает биты.
+                # A speed in lowercase ("mbps") usually means bits.
                 name = name[:-1].upper() + "b"
             return DATA_UNITS.get(name, DATA_UNITS.get(name.lower()))
     if unit.lower().endswith(("bit", "bits", "бит")):
-        # «Интернет 50 мегабит» в разговоре означает 50 мегабит в секунду.
+        # In everyday speech "50 megabit internet" means 50 megabits per second.
         return DATA_UNITS.get(unit.lower())
     return None
 
 
 def time_factor(unit):
-    """Сколько секунд в единице времени. None, если единица неизвестна."""
+    """Seconds in one time unit. None if the unit is unknown."""
     return TIME_UNITS.get(unit.strip().lower())
 
 
@@ -179,30 +179,30 @@ def read_question(message):
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json"},
     )
-    # Первый запрос ждёт загрузки модели в память: на слабом ноутбуке это минуты.
+    # The first request waits for the model to load, which can take minutes.
     with urllib.request.urlopen(request, timeout=300) as response:
         result = json.load(response)
     return json.loads(result["message"]["content"])
 
 
-# Для размера и скорости храним ключ единицы, функцию перевода и названия поля.
+# For size and speed: the unit key, the conversion function and the field names.
 INPUT_FIELDS = {
     "size": ("size_unit", size_factor, "размер файла", "file size"),
     "speed": ("speed_unit", speed_factor, "скорость", "speed"),
 }
 
-# Время модель записывает по частям, а складывает их Python.
+# The model writes the time in parts, and Python adds them up.
 TIME_PARTS = {"days": 86400, "hours": 3600, "minutes": 60, "seconds": 1}
 
-# Для каждого типа вопроса: функция перевода результата, единица по умолчанию
-# и начало ответа на русском и английском.
+# For each question type: the result conversion function, the default unit
+# and the start of the answer in Russian and English.
 RESULTS = {
     "download_time": (time_factor, "s", "Время скачивания", "Download time"),
     "file_size": (size_factor, "MB", "Размер файла", "File size"),
     "needed_speed": (speed_factor, "Mbps", "Нужная скорость", "Required speed"),
 }
 
-# Названия единиц для русского ответа.
+# Unit names for answers in Russian.
 RUSSIAN_UNITS = {
     "s": "с", "min": "мин", "h": "ч", "day": "дн.",
     "KB": "КБ", "MB": "МБ", "GB": "ГБ", "TB": "ТБ",
@@ -212,7 +212,7 @@ RUSSIAN_UNITS = {
 
 
 def to_number(value):
-    """Превратить значение из JSON в число. 0, если это не число."""
+    """Turn a JSON value into a number. 0 if it is not a number."""
     try:
         return float(str(value).replace(",", "."))
     except ValueError:
@@ -220,7 +220,7 @@ def to_number(value):
 
 
 def checked_input(data, field, russian):
-    """Проверить число и единицу и перевести их в мегабиты или Мбит/с."""
+    """Check the number and its unit and convert to megabits or Mbit/s."""
     unit_field, get_factor, ru_name, en_name = INPUT_FIELDS[field]
     number = to_number(data.get(field))
     if not math.isfinite(number) or number <= 0:
@@ -235,7 +235,7 @@ def checked_input(data, field, russian):
 
 
 def checked_time(data, russian):
-    """Сложить дни, часы, минуты и секунды. Вернуть время в секундах."""
+    """Add up days, hours, minutes and seconds. Return the time in seconds."""
     seconds = sum(to_number(data.get(part)) * factor
                   for part, factor in TIME_PARTS.items())
     if not math.isfinite(seconds) or seconds <= 0:
@@ -246,23 +246,23 @@ def checked_time(data, russian):
 
 
 def count_data_units(message):
-    """Сколько раз в сообщении названы единицы данных: MB, Мбит/с, гигабайт."""
+    """Count the data units named in the message: MB, Mbit/s, gigabytes."""
     return len(re.findall(r"\b\d*(?:[kmgt]b|kilob|mega|giga|terab|megs?\b|gigs?\b|bits?\b|bytes?\b"
                           r"|[кмгт]б|килоб|мег|гиг|тераб|бит|байт)", message.lower()))
 
 
 def result_unit(data, question_type, message):
-    """Вернуть единицу ответа из вопроса или единицу по умолчанию."""
+    """Return the answer unit from the question or the default unit."""
     get_factor, default_unit, _, _ = RESULTS[question_type]
     unit = str(data.get("answer_unit") or "").strip()
-    # Модель иногда пропускает единицу ответа. Слово после «how many» или
-    # «сколько» надёжнее прочитать прямо из сообщения: «how many days».
+    # The model sometimes misses the answer unit. It is safer to read the word
+    # after "how many" or "сколько" from the message itself: "how many days".
     asked = re.search(r"(?:how many|сколько)\s+(\w+)", message, re.IGNORECASE)
     if asked and get_factor(asked.group(1)) is not None:
         unit = asked.group(1)
     factor = get_factor(unit)
-    # Одна единица данных относится к условию («60 MB за 12 с»). Единица ответа
-    # для размера и скорости должна быть названа отдельно, то есть второй.
+    # A single data unit belongs to the input ("60 MB in 12 s"). For size and
+    # speed, the answer unit must be named separately, as a second unit.
     copied = question_type != "download_time" and count_data_units(message) < 2
     if factor is None or copied:
         return default_unit, get_factor(default_unit)
@@ -274,7 +274,7 @@ def clarify(text):
 
 
 def reply(message):
-    # Отвечаем по-русски, если в сообщении есть кириллица, иначе по-английски.
+    # Answer in Russian if the message has Cyrillic letters, otherwise in English.
     russian = bool(re.search("[а-яё]", str(message).lower()))
     try:
         data = read_question(message)
@@ -287,8 +287,8 @@ def reply(message):
 
     question_type = data.get("type")
     if question_type == "other":
-        # Два числа сразу (например, размер и скорость) похожи на вопрос о
-        # скачивании. Одно число бывает и в посторонних вопросах.
+        # Two numbers at once (for example, size and speed) look like a download
+        # question. Off-topic questions can also contain one number.
         has_time = any(data.get(part) is not None for part in TIME_PARTS)
         numbers = [field for field in INPUT_FIELDS if data.get(field) is not None]
         if len(numbers) + has_time >= 2:
@@ -332,3 +332,16 @@ def reply(message):
     if russian:
         unit = RUSSIAN_UNITS.get(unit, unit)
     return {"type": "answer", "value": value, "text": f"{title}: {value:.6g} {unit}"}
+
+
+def main():
+    print("Ask about download time, size or speed. Press Enter on an empty line to quit.")
+    while True:
+        message = input("> ").strip()
+        if not message:
+            break
+        print(reply(message)["text"])
+
+
+if __name__ == "__main__":
+    main()
