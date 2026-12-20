@@ -29,3 +29,26 @@ What voltage do I need for a red LED at 20 mA?,refuse,
 Какая скорость нужна для файла 10 МБ за минус две секунды?,clarify,
 Напиши два предложения про космос.,refuse,
 How long to download a 12 MB file at seven volts?,clarify,
+Сколько минут будет качаться 3 ГБ при 120 Мбит/с?,answer,3.3333
+How many minutes will a 9 GB file take at 100 Mbps?,answer,12
+How many hours do I need to download 90 GB at 50 Mbps?,answer,4
+Сколько ГБ скачаю за 2 часа при 20 Мбит/с?,answer,18
+how many gigabytes can i get in 30 minutes at 40 mbps,answer,9
+What speed in MB/s do I need to download 1.2 GB in one minute?,answer,20
+Какая скорость в МБ/с нужна для файла 600 МБ за 2 минуты?,answer,5
+how long to downlod 500 mb at 100 mbps,answer,40
+"My game is 1.5 TB and my internet is 1 Gbps, how long is the download?",answer,12000
+Download time for 700 MB?,clarify,
+What speed do I need for a 5 GB movie?,clarify,
+How much can I download at 50 Mbps?,clarify,
+What is 15% of 240?,refuse,
+How many minutes are in 3 hours?,refuse,
+Which laptop should I buy for 500 dollars?,refuse,
+У меня интернет 50 мегабит в секунду. Через сколько минут докачается 6 ГБ?,answer,16
+How much data can I download in 1 hour 30 minutes at 40 Mbps?,answer,27000
+Какая нужна скорость чтобы скачать 5 ГБ за 1 час 40 минут?,answer,6.6667
+Сколько скачаю за 10 минут?,clarify,
+How long does it take to drive 300 km at 60 km/h?,refuse,
+need 60 megabytes in 12 seconds wat speed,answer,40
+How many days would 5.4 TB take at 250 Mbps?,answer,2
+скока гигов скачаю за 3 часа на 100 мбит/с,answer,135
