@@ -1,41 +1,41 @@
 message,type,value
-Сколько будет качаться 240 MB при 12 Mbps?,answer,160
-Сколько будет качаться 240 Mb при 12 Mbps?,answer,20
-За сколько скачается файл при 32 Мбит/с?,clarify,
-Сколько данных скачается за 40 секунд при 6 MB/s?,answer,240
-Сколько данных скачается за 40 секунд при 6 Mbps?,answer,30
-Кто написал «Войну и мир»?,refuse,
-"Какая скорость нужна, чтобы скачать 900 МБ за 3 минуты?",answer,40
-Хочу скачать 72 МБ. Сколько это займёт?,clarify,
-Скалко сек качацца 3 ГБ при 120 Мбит/с?,answer,200
-Сколько секунд в трёх минутах?,refuse,
-Сколько МБ успею скачать за один час при 8 Мбит/с?,answer,3600
-Сколько данных успею скачать при 3 МБ/с?,clarify,
-нужн скрость для 750 Мбит за 15 с,answer,50
-Сколько будет качаться 150 при 30 Mbps?,clarify,
+How long will 240 MB take to download at 12 Mbps?,answer,160
+How long will 240 Mb take to download at 12 Mbps?,answer,20
+How long will a file take at 32 Mbit/s?,clarify,
+How much data will I download in 40 seconds at 6 MB/s?,answer,240
+How much data will I download in 40 seconds at 6 Mbps?,answer,30
+Who wrote War and Peace?,refuse,
+What speed is needed to download 900 MB in 3 minutes?,answer,40
+I want to download 72 MB. How long will it take?,clarify,
+hw many sec to donwload 3 GB at 120 Mbit/s?,answer,200
+How many seconds are in three minutes?,refuse,
+How many MB can I download in one hour at 8 Mbit/s?,answer,3600
+How much data can I download at 3 MB/s?,clarify,
+need sped for 750 Mbit in 15 s,answer,50
+How long will 150 take at 30 Mbps?,clarify,
 How long will a twenty-four megabyte file take at eight megabits per second?,answer,24
 What speed in Mbps lets me download two gigabytes in eighty seconds?,answer,200
 What voltage do I need for a red LED at 20 mA?,refuse,
 "With a 4 Gbps connection, how many MB can I download in 2.5 seconds?",answer,1250
-скачать 280 МБ при скорости 35 — сколько ждать?,clarify,
-"Надо уложиться в 1,5 минуты с файлом 45 MB. Какой минимум по скорости?",answer,4
-Как уменьшить размер фотографии в редакторе?,refuse,
-"У меня файл на 0,5 ГБ и канал 25 МБ/с, сколько ждать загрузку в секундах?",answer,20
-Какую скорость надо для скачивания 400 МБ за 20?,clarify,
-скок МБ скачаю за 5 сек на 800 кбит/с?,answer,0.5
-Как удалить файл размером 240 МБ из корзины?,refuse,
-При какой скорости 640 КБ скачаются за 2 секунды?,answer,2.56
-Сколько качать файл на 48 MB при 0 Mbps?,clarify,
-Какая скорость нужна для файла 10 МБ за минус две секунды?,clarify,
-Напиши два предложения про космос.,refuse,
+downloading 280 MB at a speed of 35 - how long to wait?,clarify,
+I have to finish within 1.5 minutes and the file is 45 MB. What is the minimum speed?,answer,4
+How do I make a photo smaller in an editor?,refuse,
+"My file is 0.5 GB and my connection is 25 MB/s, how long is the wait in seconds?",answer,20
+What speed do I need to download 400 MB in 20?,clarify,
+how mny MB do i get in 5 sec at 800 kbit/s?,answer,0.5
+How do I delete a 240 MB file from the recycle bin?,refuse,
+At what speed will 640 KB download in 2 seconds?,answer,2.56
+How long does a 48 MB file take at 0 Mbps?,clarify,
+What speed is needed for a 10 MB file in minus two seconds?,clarify,
+Write two sentences about space.,refuse,
 How long to download a 12 MB file at seven volts?,clarify,
-Сколько минут будет качаться 3 ГБ при 120 Мбит/с?,answer,3.3333
+How many minutes will 3 GB take at 120 Mbit/s?,answer,3.3333
 How many minutes will a 9 GB file take at 100 Mbps?,answer,12
 How many hours do I need to download 90 GB at 50 Mbps?,answer,4
-Сколько ГБ скачаю за 2 часа при 20 Мбит/с?,answer,18
+How many GB will I download in 2 hours at 20 Mbit/s?,answer,18
 how many gigabytes can i get in 30 minutes at 40 mbps,answer,9
 What speed in MB/s do I need to download 1.2 GB in one minute?,answer,20
-Какая скорость в МБ/с нужна для файла 600 МБ за 2 минуты?,answer,5
+What speed in MB/s is needed for a 600 MB file in 2 minutes?,answer,5
 how long to downlod 500 mb at 100 mbps,answer,40
 "My game is 1.5 TB and my internet is 1 Gbps, how long is the download?",answer,12000
 Download time for 700 MB?,clarify,
@@ -44,11 +44,11 @@ How much can I download at 50 Mbps?,clarify,
 What is 15% of 240?,refuse,
 How many minutes are in 3 hours?,refuse,
 Which laptop should I buy for 500 dollars?,refuse,
-У меня интернет 50 мегабит в секунду. Через сколько минут докачается 6 ГБ?,answer,16
+My internet is 50 megabits per second. In how many minutes will 6 GB finish?,answer,16
 How much data can I download in 1 hour 30 minutes at 40 Mbps?,answer,27000
-Какая нужна скорость чтобы скачать 5 ГБ за 1 час 40 минут?,answer,6.6667
-Сколько скачаю за 10 минут?,clarify,
+What speed do I need to download 5 GB in 1 hour 40 minutes?,answer,6.6667
+How much will I download in 10 minutes?,clarify,
 How long does it take to drive 300 km at 60 km/h?,refuse,
 need 60 megabytes in 12 seconds wat speed,answer,40
 How many days would 5.4 TB take at 250 Mbps?,answer,2
-скока гигов скачаю за 3 часа на 100 мбит/с,answer,135
+how many gigs can i downlod in 3 hours at 100 mbit/s,answer,135

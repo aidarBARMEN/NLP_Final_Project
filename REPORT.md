@@ -1,30 +1,30 @@
-# NLP-проект «Время скачивания файла»
+# NLP project: File Download Calculator
 
-Бот отвечает на три типа вопросов о скачивании файлов на русском и английском:
+The bot answers three types of questions about downloading files, in English and Russian:
 
-- **время** по размеру и скорости: «Сколько минут качать 3 ГБ при 120 Мбит/с?»
-- **объём данных** по скорости и времени: «How many GB in 30 minutes at 40 Mbps?»
-- **нужная скорость** по размеру и времени: «Какая скорость нужна для 900 МБ за 3 минуты?»
+- **time** from size and speed: "How many minutes will 3 GB take at 120 Mbit/s?"
+- **amount of data** from speed and time: "How many GB in 30 minutes at 40 Mbps?"
+- **required speed** from size and time: "What speed is needed to download 900 MB in 3 minutes?"
 
-## Как работает бот
+## How the bot works
 
-1. `reply()` передаёт сообщение в `read_question()`. Она вызывает локальную модель `qwen3.5:9b-q4_K_M` через Ollama. Модель возвращает JSON: тип вопроса, числа, единицы и единицу ответа, если пользователь её назвал. Модель ничего не считает.
-2. `checked_input()` проверяет размер и скорость и переводит их в мегабиты и Мбит/с. `checked_time()` складывает дни, часы, минуты и секунды.
-3. `download_time()`, `file_size()` или `needed_speed()` считает результат.
-4. `result_unit()` выбирает единицу ответа. Если пользователь её не назвал, это секунды, МБ или Мбит/с.
+1. `reply()` sends the message to `read_question()`, which calls the local model `qwen3.5:9b-q4_K_M` through Ollama. The model returns JSON: the question type, the numbers, their units, and the answer unit if the user named one. The instructions tell the model not to calculate.
+2. `checked_input()` checks the size and speed and converts them to megabits and Mbit/s. `checked_time()` adds up days, hours, minutes and seconds.
+3. `download_time()`, `file_size()` or `needed_speed()` calculates the result.
+4. `result_unit()` chooses the answer unit. If the user did not name one, it is seconds, MB or Mbps.
 
-`reply()` возвращает `type`, `value` и `text`: `answer` — расчёт выполнен, `clarify` — не хватает данных или они неверны, `refuse` — вопрос не по теме.
+`reply()` returns `type`, `value` and `text`. The type is `answer` when the result is calculated, `clarify` when data is missing or invalid, and `refuse` when the question is off-topic.
 
-Правила: 1 байт = 8 бит, 1 ГБ = 1000 МБ, `MB` — мегабайт, `Mb` — мегабит. Размер строчными буквами (`240 mb`) считается в байтах, скорость (`mbps`) — в битах.
+Rules: 1 byte = 8 bits, 1 GB = 1000 MB, `MB` is megabytes, `Mb` is megabits. A lowercase size (`240 mb`) means bytes, a lowercase speed (`mbps`) means bits.
 
-## Результат проверки
+## Test result
 
-`check.py`: **53 из 53**. В `questions.csv` 30 вопросов `answer`, 13 `clarify` и 10 `refuse`. Допуск для чисел — 1%.
+`check.py`: **53 of 53 correct**, the same in two runs in a row. `questions.csv` has 30 `answer`, 13 `clarify` and 10 `refuse` questions. Numbers count as correct within 1%.
 
-Чтобы проверить бота не только на своих вопросах, мы задали ещё 64 новых, тремя порциями. С первого раза он верно ответил на 60 из них (94%). После исправлений — на 63 из 64. Остался вопрос «Is 100 Mbps enough to download quickly?»: мы ждали `clarify`, а бот отвечает `refuse`.
+The bot was also tested on 64 extra questions in English and Russian, in three rounds. It got 60 of them (94%) right on the first try and 63 after the fixes. The one left is "Is 100 Mbps enough to download quickly?": we expected `clarify`, but the bot replies `refuse`.
 
-## Три ошибки и исправления
+## Three wrong answers and fixes
 
-1. **«У меня интернет 50 мегабит в секунду. Через сколько минут докачается 6 ГБ?»** Бот ответил 960 вместо 16. Модель не заметила, что ответ нужен в минутах, и Python вернул секунды. В инструкцию добавили примеры вопросительных слов: «через сколько минут», «how many days». Теперь ответ **16 мин**.
-2. **«нужн скрость для 750 Мбит за 15 с»** Бот попросил единицу времени, хотя она указана. Модель нашла число 15, но потеряла «с». Вместо числа и единицы модель теперь заполняет отдельные поля `days`, `hours`, `minutes`, `seconds`. Теперь ответ **50 Мбит/с**. Заодно «1 час 40 минут» складывает Python, а не модель.
-3. **«need 60 megabytes in 12 seconds wat speed»** Бот ответил 5 вместо 40. Модель решила, что скорость нужна в МБ/с, потому что размер дан в мегабайтах. Уточнение инструкции не помогло, поэтому проверку добавили в Python: `count_data_units()` считает единицы данных в сообщении. Если она одна, это единица из условия, а не единица ответа. Теперь ответ **40 Мбит/с**.
+1. **"My internet is 50 megabits per second. In how many minutes will 6 GB finish?"** (asked in Russian). The bot answered 960 instead of 16. The model did not notice that the answer was wanted in minutes, so Python returned seconds. We added examples such as "how many days" to the instructions, but the model still missed the unit sometimes. So `result_unit()` now also reads the word after "how many" itself. Now the answer is **16 min**.
+2. **"need sped for 750 Mbit in 15 s"** (asked in Russian). The bot asked for the time unit, although it was given. The model found the number 15 but lost the "s". Now the model fills separate fields `days`, `hours`, `minutes` and `seconds` instead of a number and a unit. Now the answer is **50 Mbps**.
+3. **"need 60 megabytes in 12 seconds wat speed"**. The bot answered 5 instead of 40. The model decided that the speed was wanted in MB/s because the size was in megabytes. Changing the instructions did not help, so we added a check in Python: `count_data_units()` counts the data units in the message. If there is only one, it belongs to the input, not to the answer. Now the answer is **40 Mbps**.

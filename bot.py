@@ -255,6 +255,11 @@ def result_unit(data, question_type, message):
     """Вернуть единицу ответа из вопроса или единицу по умолчанию."""
     get_factor, default_unit, _, _ = RESULTS[question_type]
     unit = str(data.get("answer_unit") or "").strip()
+    # Модель иногда пропускает единицу ответа. Слово после «how many» или
+    # «сколько» надёжнее прочитать прямо из сообщения: «how many days».
+    asked = re.search(r"(?:how many|сколько)\s+(\w+)", message, re.IGNORECASE)
+    if asked and get_factor(asked.group(1)) is not None:
+        unit = asked.group(1)
     factor = get_factor(unit)
     # Одна единица данных относится к условию («60 MB за 12 с»). Единица ответа
     # для размера и скорости должна быть названа отдельно, то есть второй.
